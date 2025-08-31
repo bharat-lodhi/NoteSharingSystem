@@ -1,0 +1,324 @@
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteShare - Collaborative Notes Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+
+    {% block menu %}
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-book-open me-2"></i>NoteShare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login/"><i class="fas fa-plus-circle me-1"></i> Create</a>
+                    </li>
+                    <li class="nav-item">
+                        <input class="nav-link" type="text" href="#" placeholder="Search here" id="noteSearch"  style="border:1.5px solid rgb(31, 27, 27); background:rgb(248, 248, 248); height:38px; color:black; border-radius:5px; margin-top:5px">
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="/login/" class="btn btn-outline-light me-2"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    <a href="/register/" class="btn btn-light"><i class="fas fa-user-plus me-1"></i> Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        document.getElementById('noteSearch').addEventListener('keyup', function () {
+            let searchTerm = this.value.toLowerCase();
+            let cards = document.querySelectorAll('.note-card');
+    
+            cards.forEach(function (card) {
+                let title = card.querySelector('.card-title').innerText.toLowerCase();
+                let desc = card.querySelector('.card-text').innerText.toLowerCase();
+    
+                if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+                    card.parentElement.style.display = "block";
+                } else {
+                    card.parentElement.style.display = "none";
+                }
+            });
+        });
+    </script>
+
+   {% endblock %}
+
+   {% block hero-section %}
+    <!-- Hero Section -->
+    <header class="hero-section bg-light py-5">
+        <div class="container text-center py-4">
+            <h1 class="display-4 fw-bold mb-3">Share & Discover Knowledge</h1>
+            <p class="lead mb-4">Collaborate with others by sharing notes, study materials, and resources</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#noteSearch" class="btn btn-primary btn-lg px-4"><i class="fas fa-book-reader me-2"></i>Browse Notes</a>
+                <a href="/login/" class="btn btn-outline-primary btn-lg px-4"><i class="fas fa-plus me-2"></i>Create Note</a>
+            </div>
+        </div>
+    </header>
+    {% endblock %}
+
+    {% block main %}
+<!-- Main Content -->
+<main class="container my-5">
+    <!-- Featured Categories -->
+    <section class="mb-5">
+        <h2 class="text-center mb-4">Popular Categories</h2>
+        
+        <div class="row g-4">
+            <!-- Mathematics Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/category2/?category=Mathematics" class="text-decoration-none"> <!-- this is for query string-->
+                    <div class="category-card card h-100 text-white bg-primary">
+                        <div class="card-body text-center">
+                            <i class="fas fa-square-root-alt fa-3x mb-3"></i>
+                            <h3>Mathematics</h3>
+                            <p class="mb-0">{{ Math_count }} notes</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Science Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/category2/?category=Science" class="text-decoration-none">
+                    <div class="category-card card h-100 text-white bg-success">
+                        <div class="card-body text-center">
+                            <i class="fas fa-atom fa-3x mb-3"></i>
+                            <h3>Science</h3>
+                            <p class="mb-0">{{ Science_count }} notes</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Programming Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/category2/?category=Programming" class="text-decoration-none">
+                    <div class="category-card card h-100 text-white bg-info">
+                        <div class="card-body text-center">
+                            <i class="fas fa-laptop-code fa-3x mb-3"></i>
+                            <h3>Programming</h3>
+                            <p class="mb-0">{{ Prog_count }} notes</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- History Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/category2/?category=History" class="text-decoration-none">
+                    <div class="category-card card h-100 text-white bg-warning">
+                        <div class="card-body text-center">
+                            <i class="fas fa-landmark fa-3x mb-3"></i>
+                            <h3>History</h3>
+                            <p class="mb-0">{{ History_count }} notes</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    
+{% endblock %}
+
+        {% block notes %}
+        <!-- Recent Notes -->
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Recently Shared Notes</h2>
+                <a href="#" class="btn btn-outline-primary">View All</a>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                {% for i in data %}
+                <!-- Note Card -->
+                <div class="col">
+                    <div class="card h-100 note-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span class="badge bg-primary">{{ i.category }}</span>
+                            <small class="text-muted">{{ i.date }}</small>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ i.title }}</h5>
+                            <p class="card-text">{{ i.desc }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    {% comment %} <img src="https://via.placeholder.com/30" class="rounded-circle me-2" alt="User"> {% endcomment %}
+                                    <small>{{ i.username }}</small>
+                                </div>
+                                <div>
+                                    <span class="badge bg-light text-dark me-1"><i class="fas fa-eye"></i> {{ i.view_count }}</span>
+                                    <span class="badge bg-light text-dark"><i class="fas fa-download"></i> {{ i.download_count }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="/login/" class="btn btn-sm btn-outline-primary me-2">View</a>
+                            <a href="/login/" class="btn btn-sm btn-primary">Download</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endblock %}
+
+        {% block callaction %}
+        <!-- Call to Action -->
+        <section class="cta-section bg-primary text-white py-5 rounded-3 mb-5">
+            <div class="container text-center py-4">
+                <h2 class="display-5 fw-bold mb-3">Ready to share your knowledge?</h2>
+                <p class="lead mb-4">Join our community of learners and educators</p>
+                <a href="#" class="btn btn-light btn-lg px-4 me-3"><i class="fas fa-user-plus me-2"></i>Sign Up Free</a>
+                <a href="#" class="btn btn-outline-light btn-lg px-4"><i class="fas fa-play-circle me-2"></i>How It Works</a>
+            </div>
+        </section>
+        {% endblock %}
+
+        {% block Testimonials %}
+        <!-- Testimonials -->
+        <section class="mb-5">
+            <h2 class="text-center mb-4">What Our Users Say</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <img src="https://via.placeholder.com/80" class="rounded-circle mb-3" alt="User">
+                            <p class="card-text">"NoteShare helped me find excellent study materials for my exams. The community is amazing!"</p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <h5 class="card-title mb-1">Sarah Johnson</h5>
+                            <small class="text-muted">University Student</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <img src="https://via.placeholder.com/80" class="rounded-circle mb-3" alt="User">
+                            <p class="card-text">"As a teacher, I use NoteShare to share resources with my students. It's revolutionized my workflow."</p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star-half-alt text-warning"></i>
+                            </div>
+                            <h5 class="card-title mb-1">Michael Chen</h5>
+                            <small class="text-muted">High School Teacher</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <img src="https://via.placeholder.com/80" class="rounded-circle mb-3" alt="User">
+                            <p class="card-text">"The quality of notes here is exceptional. I've found resources I couldn't find anywhere else."</p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <h5 class="card-title mb-1">David Wilson</h5>
+                            <small class="text-muted">Graduate Researcher</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    {% endblock %}
+    {% block footer %}
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="h5 mb-3"><i class="fas fa-book-open me-2"></i>NoteShare</h3>
+                    <p>Collaborative platform for sharing and discovering educational notes and resources.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="h6 mb-3">Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50">Home</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50">Browse Notes</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50">Create Note</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50">About Us</a></li>
+                        <li><a href="#" class="text-white-50">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="h6 mb-3">Categories</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50">Mathematics</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50">Science</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50">Programming</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50">History</a></li>
+                        <li><a href="#" class="text-white-50">More...</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4 class="h6 mb-3">Newsletter</h4>
+                    <p>Subscribe to get updates on new notes and features</p>
+                    <form class="mb-3">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                    <p class="small text-white-50 mb-0"><i class="fas fa-envelope me-2"></i>contact@noteshare.com</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small mb-0">&copy; 2023 NoteShare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="small mb-0">
+                        <a href="#" class="text-white-50 me-3">Privacy Policy</a>
+                        <a href="#" class="text-white-50">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

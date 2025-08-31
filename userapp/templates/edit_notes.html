@@ -1,0 +1,197 @@
+{% extends 'userhome.html' %}
+{% load static %}
+
+{% block hero-section %}
+{% endblock %}
+
+{% block notes %}
+{% endblock %}
+
+{% block callaction %}
+{% endblock %}
+
+{% block Testimonials %}
+{% endblock %}
+
+{% block main %}
+<div class="registration-container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="registration-card">
+                <div class="registration-card-header text-white text-center py-4">
+                    <h2><i class="bi bi-file-earmark-plus me-2"></i>Update Existing Note</h2>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        {% for i in data %}
+                        <!-- Title Field -->
+                        <div class="mb-4">
+                            <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-card-heading"></i></span>
+                                <input type="text" class="form-control" id="title" name="title" 
+                                       value="{{ i.title }}" required>
+                                <div class="invalid-feedback">
+                                    Please provide a title for your note.
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <!-- Category Field -->
+                        <div class="mb-4">
+                            <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-tag-fill"></i></span>
+                                <select class="form-select" id="category" name="category" required>
+                                    <option value="0" disabled selected>Select a category</option>
+                                    <option value="Mathematics" >Mathematics</option>
+                                    <option value="Science" >Science</option>
+                                    <option value="Programming" >Programming</option>
+                                    <option value="History" >History</option>
+                                </select>
+                                
+                                <div class="invalid-feedback">
+                                    Please select a category.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Description Field -->
+                        <div class="mb-4">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="desc" 
+                                      rows="4" >{{ i.desc }}</textarea>
+                        </div>
+                        
+                        <!-- File Upload Field -->
+                        <div class="mb-4">
+                            <label for="file" class="form-label">Note File <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                
+                                <input type="file" class="form-control" id="file" value="{{ note.file.name }}" name="file" 
+                                       accept=".pdf,.docx,.txt,.pptx" required>
+                                <div class="invalid-feedback">
+                                    Please upload a file (PDF, DOCX, TXT, or PPTX).
+                                </div>
+                            </div>
+                            <small class="text-muted">Accepted formats: PDF, DOCX, TXT, PPTX</small>
+                        </div>
+                                                
+                        <!-- Visibility Field -->
+                        <div class="mb-4">
+                            <label class="form-label">Visibility <span class="text-danger">*</span></label>
+                            <div class="d-flex gap-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="visibility" 
+                                           id="public" value="1" required checked>
+                                    <label class="form-check-label text-success" for="public">
+                                        <i class="bi bi-globe me-1"></i> Public
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="visibility" 
+                                           id="private" value="0" required>
+                                    <label class="form-check-label text-danger" for="private">
+                                        <i class="bi bi-lock-fill me-1"></i> Private
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        <!-- Submit Button -->
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary submit-btn py-2">
+                                <i class="bi bi-upload me-2"></i>Update Note
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+
+    
+    /* Custom styles matching your register form */
+    .registration-container {
+        padding: 2rem 0;
+        overflow: hidden;
+    }
+    
+    .registration-card {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .registration-card-header {
+        border-radius: 15px 15px 0 0 !important;
+        background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+    
+    .submit-btn {
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 767.98px) {
+        .registration-container {
+            padding: 1rem;
+        }
+    }
+</style>
+
+<script>
+    // Form validation
+    (function () {
+        'use strict'
+        
+        // Fetch all forms we want to apply validation to
+        var forms = document.querySelectorAll('.needs-validation')
+        
+        // Loop over them and prevent submission
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+    
+    // File type validation
+    document.getElementById('file').addEventListener('change', function() {
+        const fileInput = this;
+        const validExtensions = ['pdf', 'docx', 'txt', 'pptx'];
+        const filePath = fileInput.value;
+        const fileExt = filePath.split('.').pop().toLowerCase();
+        
+        if (!validExtensions.includes(fileExt)) {
+            fileInput.setCustomValidity('Please select a valid file type (PDF, DOCX, TXT, or PPTX)');
+        } else {
+            fileInput.setCustomValidity('');
+        }
+    });
+</script>
+{% endblock %}

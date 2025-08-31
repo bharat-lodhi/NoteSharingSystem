@@ -1,0 +1,164 @@
+{% extends 'userhome.html' %}
+{% load static %}
+
+{% block hero-section %}
+{% endblock %}
+
+{% block notes %}
+{% endblock %}
+
+{% block callaction %}
+{% endblock %}
+
+{% block Testimonials %}
+{% endblock %}
+
+{% block main %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .profile-container {
+      max-width: 1000px;
+      margin: 30px auto;
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .profile-header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #007bff;
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .profile-info h2 {
+      margin: 0 0 10px;
+      color: #222;
+    }
+
+    .profile-info p {
+      margin: 6px 0;
+      font-size: 15px;
+      color: #555;
+    }
+
+    .update-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 15px;
+      transition: background 0.3s ease;
+    }
+
+    .update-btn:hover {
+      background-color: #218838;
+    }
+
+    .notes-section h3 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .note-card {
+      background-color: #f1f7ff;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      border-left: 4px solid #007bff;
+      border-radius: 6px;
+      font-size: 15px;
+      color: #333;
+      word-wrap: break-word;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .profile-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .profile-info {
+        text-align: center;
+      }
+
+      .update-btn {
+        margin-top: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-container {
+        padding: 20px;
+      }
+
+      .note-card {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <div class="profile-header">
+      {% for i in data %}
+      {% comment %} <img src="{{ media_url }}{{ i.image }}" alt="Profile Picture"> {% endcomment %}
+      {% comment %} <script>
+        alert("{{ i.image.url }}")
+      </script> {% endcomment %}
+    
+      <div class="profile-info">
+        <h2>{{ i.name }}</h2>
+        <p><strong>Email:</strong> {{ i.email }}</p>
+        <p><strong>Mobile:</strong> +91-{{ i.mob }}</p>
+        <p><strong>Role:</strong> User</p>
+        <a href="/userhome/update_profile/" class="update-btn">Update Profile</a>
+      </div>
+      {% endfor %}
+    </div>
+        
+
+    <div class="notes-section">
+      <h3>Uploaded Notes</h3>
+      <div class="note-card">📘 Java OOP Concepts - PDF</div>
+      <div class="note-card">🖍️ Frontend Design with HTML/CSS - DOCX</div>
+      <div class="note-card">📂 Database Normalization - PDF</div>
+    </div>
+  </div>
+
+</body>
+</html>
+{% endblock %}

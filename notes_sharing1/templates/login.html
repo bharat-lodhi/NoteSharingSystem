@@ -1,0 +1,177 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block hero-section %}
+{% endblock %}
+
+{% block notes %}
+{% endblock %}
+
+{% block callaction %}
+{% endblock %}
+
+{% block Testimonials %}
+{% endblock %}
+
+
+{% block main %}
+<head>
+    <!-- Other head elements -->
+    {% comment %} <link rel="stylesheet" href="{% static 'register.css' %}"> {% endcomment %}
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<div class="registration-container" style="overflow:hidden">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="registration-card">
+                <div class="registration-card-header text-white text-center py-4">
+                    {% comment %} <h2 style="color: #0b5ed7;">Welcome Back</h2> {% endcomment %}
+                    <h1 style="background: linear-gradient(135deg, #3a7bd5, #00d2ff); -webkit-background-clip: text;-webkit-text-fill-color: transparent;display: inline-block;">
+           <i class="bi bi-box-arrow-in-right me-2"></i> Welcome Back</h1>
+                    <p style="color:rgb(73, 84, 99)">Sign in to access your account</p>
+                </div>
+                <h4 align="center" style="color: red;">{{ msg }}</h4>
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" class="registration-form">
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            Invalid username or password. Please try again.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Email/Username Field -->
+                        <div class="mb-4">
+                            <label for="id_username" class="form-label">Email or Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                <input type="text" class="form-control" id="id_username" name="email" placeholder="Enter your email or username" required autofocus>
+                            </div>
+                        </div>
+                        
+                        <!-- Password Field -->
+                        <div class="mb-4">
+                            <label for="id_password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                <input type="password" class="form-control" id="id_password" name="password" 
+                                       placeholder="Enter your password" required>
+                                <button class="btn btn-outline-secondary toggle-password-btn" type="button">
+                                    <i class="bi bi-eye-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Remember Me Checkbox -->
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe" name="#">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary submit-btn py-2">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                            </button>
+                        </div>
+                        
+                        <!-- Social Login (Optional) -->
+                        <div class="text-center mb-4">
+                            <p class="divider-text">or sign in with</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="#" class="btn btn-outline-primary rounded-circle social-btn">
+                                    <i class="bi bi-google"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-primary rounded-circle social-btn">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-primary rounded-circle social-btn">
+                                    <i class="bi bi-twitter-x"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Registration Link -->
+                        <div class="text-center">
+                            <p class="mb-0">Don't have an account? <a href="/register/" class="login-link">Sign up</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add this to your register.css or create new login.css -->
+<style>
+    /* Additional styles for login page */
+    .divider-text {
+        position: relative;
+        text-align: center;
+        margin: 1rem 0;
+        color: #6c757d;
+    }
+    
+    .divider-text::before,
+    .divider-text::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px solid #dee2e6;
+        margin: auto 0.5rem;
+    }
+    
+    .divider-text::before {
+        margin-right: 1rem;
+    }
+    
+    .divider-text::after {
+        margin-left: 1rem;
+    }
+    
+    .social-btn {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+    
+    .social-btn i {
+        font-size: 1.2rem;
+    }
+    
+    .alert {
+        border-radius: 8px;
+    }
+</style>
+
+<script>
+    // Password visibility toggle
+    document.querySelectorAll('.toggle-password-btn').forEach(function(button) {
+        button.addEventListener('click', function() {
+            const input = this.parentNode.querySelector('input');
+            const icon = this.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('bi-eye-fill');
+                icon.classList.add('bi-eye-slash-fill');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('bi-eye-slash-fill');
+                icon.classList.add('bi-eye-fill');
+            }
+        });
+    });
+
+    // Auto-focus on username field
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('id_username').focus();
+    });
+</script>
+{% endblock %}

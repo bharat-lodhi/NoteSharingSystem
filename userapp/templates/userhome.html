@@ -1,0 +1,291 @@
+{% extends "home.html" %}
+{% load static %}
+
+
+
+{% block menu %}
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-book-open me-2"></i>NoteShare
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/userhome/"><i class="fas fa-home me-1"></i> Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/userhome/mynotes/" class="nav-link"><i class="fas fa-book me-1"></i> My Notes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/userhome/createnotes/"><i class="fas fa-plus-circle me-1"></i> Create</a>
+                </li>
+
+                <li class="nav-item">
+                    <input class="nav-link" type="text" href="#" placeholder="Search here" id="noteSearch"  style="border:1.5px solid rgb(31, 27, 27); background:rgb(248, 248, 248); height:38px; color:black; border-radius:5px; margin-top:5px">
+                </li>
+                
+            </ul>
+            <div class="d-flex">
+                <a href="/userhome/logout1/" class="btn btn-outline-light me-2"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+                <a href="/register/" class="btn btn-light"><i class="fas fa-user-plus me-1"></i> Register</a>
+                <a href="/userhome/profile/" class="btn btn-danger" style="margin-left: 10px;"><b>{{ shortname }}</b></a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    document.getElementById('noteSearch').addEventListener('keyup', function () {
+        let searchTerm = this.value.toLowerCase();
+        let cards = document.querySelectorAll('.note-card');
+
+        cards.forEach(function (card) {
+            let title = card.querySelector('.card-title').innerText.toLowerCase();
+            let desc = card.querySelector('.card-text').innerText.toLowerCase();
+
+            if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+                card.parentElement.style.display = "block";
+            } else {
+                card.parentElement.style.display = "none";
+            }
+        });
+    });
+</script>
+
+
+{% endblock %}
+
+{% block hero-section %}
+<!-- Hero Section -->
+<header class="hero-section bg-light py-5">
+    <div class="container text-center py-4">
+        <h1 class="display-4 fw-bold mb-3">Share & Discover Knowledge</h1>
+        <p class="lead mb-4">Collaborate with others by sharing notes, study materials, and resources</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="#noteSearch" class="btn btn-primary btn-lg px-4"><i class="fas fa-book-reader me-2"></i>Browse Notes</a>
+            <a href="/userhome/createnotes/" class="btn btn-outline-primary btn-lg px-4"><i class="fas fa-plus me-2"></i>Create Note</a>
+        </div>
+    </div>
+</header>
+
+{% endblock %}
+
+
+
+
+{% block main %}
+<!-- Main Content -->
+<main class="container my-5">
+    <!-- Featured Categories -->
+    <section class="mb-5">
+        <h2 class="text-center mb-4">Popular Categories</h2>
+        <div class="row g-4">
+            <!-- Mathematics Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/userhome/category1/?category=Mathematics" class="text-decoration-none"> <!-- this is for query string-->
+                    <div class="category-card card h-100 text-white bg-primary">
+                        <div class="card-body text-center">
+                            <i class="fas fa-square-root-alt fa-3x mb-3"></i>
+                            <h3>Mathematics</h3>
+                            <p class="mb-0">{{ Math_count }} notes</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Science Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/userhome/category1/?category=Science" class="text-decoration-none">
+                    <div class="category-card card h-100 text-white bg-success">
+                        <div class="card-body text-center">
+                            <i class="fas fa-atom fa-3x mb-3"></i>
+                            <h3>Science</h3>
+                            <p class="mb-0">{{ Science_count }} notes</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Programming Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/userhome/category1/?category=Programming" class="text-decoration-none">
+                    <div class="category-card card h-100 text-white bg-info">
+                        <div class="card-body text-center">
+                            <i class="fas fa-laptop-code fa-3x mb-3"></i>
+                            <h3>Programming</h3>
+                            <p class="mb-0">{{ Prog_count }} notes</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- History Card -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/userhome/category1/?category=History" class="text-decoration-none">
+                    <div class="category-card card h-100 text-white bg-warning">
+                        <div class="card-body text-center">
+                            <i class="fas fa-landmark fa-3x mb-3"></i>
+                            <h3>History</h3>
+                            <p class="mb-0">{{ History_count }} notes</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+
+
+{% block notes %}
+<!-- Recent Notes -->
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Recently Shared Notes</h2>
+        <a href="#" class="btn btn-outline-primary">View All</a>
+    </div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for i in data %}
+        <!-- Note Card -->
+        <div class="col">
+            <div class="card h-100 note-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span class="badge bg-primary">{{ i.category }}</span>
+                    <small class="text-muted">{{ i.date }}</small>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ i.title }}</h5>
+                    <p class="card-text">{{ i.desc }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            
+                            <small>{{ i.username }}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-light text-dark me-1"><i class="fas fa-eye"></i> {{ i.view_count }}</span>
+                            <span class="badge bg-light text-dark"><i class="fas fa-download"></i> {{ i.download_count }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="/userhome/view_pdf/?id={{ i.id }}" class="btn btn-sm btn-outline-primary me-2">View</a>
+                    <a href="/userhome/download_pdf/?id={{ i.id }}" class="btn btn-sm btn-primary" download>Download</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+
+{% comment %} {% block notes %}
+<!-- Recent Notes -->
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Recently Shared Notes</h2>
+        <a href="#" class="btn btn-outline-primary">View All</a>
+    </div>
+    {% for i in data %}
+    <div class="row g-4">
+        <!-- Note Card 1 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 note-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span class="badge bg-primary">{{ i.category }}</span>
+                    <small class="text-muted">2 hours ago</small>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ i.title }}</h5>
+                    <p class="card-text">{{ i.desc }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <img src="https://via.placeholder.com/30" class="rounded-circle me-2" alt="User">
+                            <small>{{ i.username }}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-light text-dark me-1"><i class="fas fa-eye"></i> 124</span>
+                            <span class="badge bg-light text-dark"><i class="fas fa-download"></i> 56</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="#" class="btn btn-sm btn-outline-primary me-2">View</a>
+                    <a href="#" class="btn btn-sm btn-primary">Download</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %} {% endcomment %}
+
+
+
+
+
+        {% comment %} 
+        <!-- Note Card 2 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 note-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span class="badge bg-success">Mathematics</span>
+                    <small class="text-muted">1 day ago</small>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Calculus Derivatives</h5>
+                    <p class="card-text">Complete guide to derivatives with examples and practice problems.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <img src="https://via.placeholder.com/30" class="rounded-circle me-2" alt="User">
+                            <small>MathWizard</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-light text-dark me-1"><i class="fas fa-eye"></i> 89</span>
+                            <span class="badge bg-light text-dark"><i class="fas fa-download"></i> 42</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="#" class="btn btn-sm btn-outline-primary me-2">View</a>
+                    <a href="#" class="btn btn-sm btn-primary">Download</a>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- Note Card 3 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 note-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span class="badge bg-info">Programming</span>
+                    <small class="text-muted">3 days ago</small>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Python for Beginners</h5>
+                    <p class="card-text">Learn Python from scratch with practical examples and exercises.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <img src="https://via.placeholder.com/30" class="rounded-circle me-2" alt="User">
+                            <small>CodeMaster</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-light text-dark me-1"><i class="fas fa-eye"></i> 210</span>
+                            <span class="badge bg-light text-dark"><i class="fas fa-download"></i> 97</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="#" class="btn btn-sm btn-outline-primary me-2">View</a>
+                    <a href="#" class="btn btn-sm btn-primary">Download</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section> 
+{% endblock %}{% endcomment %}

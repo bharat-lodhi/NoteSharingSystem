@@ -1,0 +1,228 @@
+
+{% extends 'userhome.html' %}
+{% load static %}
+
+{% block hero-section %}
+{% endblock %}
+
+{% block notes %}
+{% endblock %}
+
+{% block callaction %}
+{% endblock %}
+
+{% block Testimonials %}
+{% endblock %}
+
+{% block main %}
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile | NoteShare</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --hover-color: #0b5ed7;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .profile-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+        
+        .card-header {
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        #avatar-preview {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        #avatar-preview:hover {
+            transform: scale(1.05);
+        }
+        
+        #id_avatar {
+            display: none;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--hover-color);
+            border-color: var(--hover-color);
+        }
+        
+        .password-toggle {
+            cursor: pointer;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .read-only-email {
+            background-color: #e9ecef;
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-card {
+                margin: 0 10px;
+            }
+            
+            #avatar-preview {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card profile-card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-user-edit me-2"></i>
+                            Update Profile
+                        </h4>
+                    </div>
+                    {% for i in data %}
+                    <div class="card-body">
+                        <form  id="profileUpdateForm" >
+                        
+                            <!-- Personal Information -->
+                            <h5 class="border-bottom pb-2 mb-4">Personal Information</h5>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" name="name" value="{{ i.name }}">
+                                </div>
+                            </div>
+                            
+                            <!-- Account Information -->
+                            <h5 class="border-bottom pb-2 mb-4">Account Information</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control read-only-email" id="email" name="email"  value="{{ i.email }}" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="mobile" class="form-label">Mobile Number</label>
+                                    <input type="tel" class="form-control" id="mobile" name="mob" value="{{ i.mob }}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3 position-relative">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="password" name="password" value="{{ i.password }}">
+                                    <i class="fas fa-eye password-toggle" onclick="togglePassword('password')"></i>
+                                </div>
+                                <div class="col-md-6 mb-3 position-relative">
+                                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" name="password" value="{{ i.password }}">
+                                    <i class="fas fa-eye password-toggle" onclick="togglePassword('confirmPassword')"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Profile Picture -->
+                            {% comment %} <h5 class="border-bottom pb-2 mb-4 mt-4">Profile Picture</h5>
+                            <div class="text-center mb-4">
+                                <img id="avatar-preview" name="image"
+                                     src="https://via.placeholder.com/150" 
+                                     class="rounded-circle shadow mb-2"
+                                     alt="Profile Picture">
+                            </div> {% endcomment %}
+                            {% endfor %}
+                            <div class="d-flex justify-content-between mt-4">
+                                <a href="/userhome/profile/" class="btn btn-outline-secondary">
+                                    <i class="fas fa-times me-1"></i> Cancel
+                                </a>
+                                <a href="/userhome/profile/" >
+                                <button  type="submit" class="btn btn-primary" >
+                                    <i class="fas fa-save me-1"></i> Save Changes
+                                </button> </a>
+                            </div>
+                        </form>
+                    </div> 
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Avatar preview functionality
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('avatar-preview').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Password toggle functionality
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const icon = field.nextElementSibling;
+            
+            if (field.type === "password") {
+                field.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                field.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+        
+        // Form submission
+        document.getElementById('profileUpdateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple password match validation
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            alert('Profile updated successfully!');
+            // In a real application, you would handle form submission here
+        });
+    </script>
+{% endblock %}
